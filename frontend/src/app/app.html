@@ -1,0 +1,56 @@
+<main style="max-width: 720px; margin: 2rem auto; font-family: Arial, sans-serif;">
+  <h1>Gestión de Alumnos</h1>
+
+  <form (ngSubmit)="registrarAlumno()" style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem;">
+    <input
+      type="text"
+      name="nombre"
+      [(ngModel)]="nuevoAlumno.nombre"
+      placeholder="Nombre completo"
+      required
+    />
+    <input
+      type="text"
+      name="carrera"
+      [(ngModel)]="nuevoAlumno.carrera"
+      placeholder="Carrera"
+      required
+    />
+    <button type="submit">Agregar</button>
+  </form>
+
+  @if (mensajeError) {
+    <p style="color: #b91c1c;">{{ mensajeError }}</p>
+  }
+
+  @if (cargando) {
+    <p>Cargando alumnos...</p>
+  } @else {
+    <table border="1" cellpadding="8" cellspacing="0" width="100%">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Carrera</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (alumno of alumnos; track alumno.id) {
+          <tr>
+            <td>{{ alumno.id }}</td>
+            <td>{{ alumno.nombre }}</td>
+            <td>{{ alumno.carrera }}</td>
+            <td>
+              <button type="button" (click)="borrarAlumno(alumno.id)">Eliminar</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="4">No hay alumnos registrados.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</main>
